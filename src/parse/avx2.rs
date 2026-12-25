@@ -18,7 +18,8 @@ pub(crate) fn find_nl(s: &[u8]) -> usize {
     // SAFETY:
     // * We don't build this entire module if we don't have AVX2 (see parse.rs)
     // * The while condition ensures the pointer is in bounds.
-    // * The load uses a variant that allows for unaligned loads (so that is safe).
+    // * The load uses a variant that allows for unaligned loads (so that is
+    //   safe).
     unsafe {
         let n_lit = _mm256_set1_epi8(b'\n' as i8);
         let r_lit = _mm256_set1_epi8(b'\r' as i8);
@@ -54,7 +55,8 @@ pub(crate) fn find_nl_chr(s: &[u8], chr: u8) -> usize {
     // SAFETY:
     // * We don't build this entire module if we don't have AVX2 (see parse.rs)
     // * The while condition ensures the pointer is in bounds.
-    // * The load uses a variant that allows for unaligned loads (so that is safe).
+    // * The load uses a variant that allows for unaligned loads (so that is
+    //   safe).
     unsafe {
         let n_lit = _mm256_set1_epi8(b'\n' as i8);
         let r_lit = _mm256_set1_epi8(b'\r' as i8);
@@ -80,7 +82,8 @@ pub(crate) fn find_nl_chr(s: &[u8], chr: u8) -> usize {
     // SAFETY: This assert won't fail if the code above is correct
     unsafe_assert!(offset <= s.len());
     offset += super::generic::find_nl_chr(&s[offset..], chr);
-    // SAFETY: This assert won't fail if find_nl_chr is correct (which we assume)
+    // SAFETY: This assert won't fail if find_nl_chr is correct (which we
+    // assume)
     unsafe_assert!(offset <= s.len());
     offset
 }

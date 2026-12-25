@@ -23,8 +23,8 @@ In reality, I only see minor improvements with SWAR (about 33% faster).
 /// condition in debug mode.
 macro_rules! unsafe_assert {
     ($e:expr) => {
-        // SAFETY: The safety comment is documented where the macro is used (that is why
-        // it has "unsafe" in the name)
+        // SAFETY: The safety comment is documented where the macro is used (that is
+        // why it has "unsafe" in the name)
         unsafe {
             if !$e {
                 ::core::hint::unreachable_unchecked();

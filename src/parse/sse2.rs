@@ -18,7 +18,8 @@ pub(crate) fn find_nl(s: &[u8]) -> usize {
     // SAFETY:
     // * We don't build this entire module if we don't have SSE2 (see parse.rs)
     // * The while condition ensures the pointer is in bounds.
-    // * The load uses a variant that allows for unaligned loads (so that is safe).
+    // * The load uses a variant that allows for unaligned loads (so that is
+    //   safe).
     unsafe {
         let n_lit = _mm_set1_epi8(b'\n' as i8);
         let r_lit = _mm_set1_epi8(b'\r' as i8);
@@ -54,7 +55,8 @@ pub(crate) fn find_nl_chr(s: &[u8], chr: u8) -> usize {
     // SAFETY:
     // * We don't build this entire module if we don't have SSE2 (see parse.rs)
     // * The while condition ensures the pointer is in bounds.
-    // * The load uses a variant that allows for unaligned loads (so that is safe).
+    // * The load uses a variant that allows for unaligned loads (so that is
+    //   safe).
     unsafe {
         let n_lit = _mm_set1_epi8(b'\n' as i8);
         let r_lit = _mm_set1_epi8(b'\r' as i8);
