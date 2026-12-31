@@ -35,7 +35,7 @@ unreachable_pub = "warn"
 unused_qualifications = "warn"
 variant_size_differences = "warn"
 # This is no-std, but the bench uses std
-unused-extern-crates = { level = "allow", priority = 1 }
+unused_extern_crates = { level = "allow", priority = 1 }
 
 [lints.clippy]
 assigning_clones = "warn"
